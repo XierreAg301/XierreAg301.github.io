@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bug Hunt - Landing Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'Super Rugged';
+      src: url('assets/Super Rugged.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Fake Receipt';
+      src: url('assets/Fake Receipt.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'XC Robot';
+      src: url('assets/XCRobot.ttf') format('truetype');
+    }
+
+    html, body {
+      font-family: 'Share Tech Mono', monospace;
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(to bottom, #0b1605, #244512, #0f2106);
+      color: #8BC486;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .nav-text {
+      font-family: 'Super Rugged';
+      color: white;
+      transition: color 0.2s;
+    }
+    .nav-text:hover, .nav-text.active { color: #E4FF8B; }
+
+    .header-text { font-family: 'Fake Receipt'; color: #5AA830; }
+    .debug-text { font-family: 'XC Robot'; color: #5AA830; }
+    .desc-text { color: #8BC486; }
+    .star-text { color: #E4FF8B; font-weight: bold; }
+    .custom-border { border-color: #71BE47; }
+
+    /* Panel backgrounds */
+    .panel-bg { background-size: cover; background-position: center; background-color: transparent; }
+  </style>
+</head>
+<body class="w-full min-h-screen">
+
+  <!-- NAVBAR -->
+  <div class="sticky top-0 z-50 bg-[#131F07]">
+    <nav class="flex flex-col md:flex-row justify-between items-center px-6 md:px-10 py-4 gap-4 md:gap-0">
+      <h1 class="text-2xl md:text-xl drop-shadow-[0_0_6px_#22c55e]">CJ Team</h1>
+
+      <div class="flex flex-wrap gap-4 md:gap-8 items-center text-base">
+        <a href="#" class="nav-text nav-link" data-target="about">About</a>
+        <a href="#" class="nav-text nav-link" data-target="features">Features</a>
+        <a href="#" class="nav-text nav-link" data-target="leaderboard">Leaderboard</a>
+        <a href="#" class="nav-text nav-link" data-target="contact">Contacts</a>
+
+        <div class="relative inline-block group">
+          <div class="absolute inset-0 translate-x-2 translate-y-2 bg-green-500 border border-green-500 transition-all duration-200 group-hover:bg-black"></div>
+          <button class="relative px-6 py-2 border border-green-500 bg-black text-green-400 drop-shadow-[0_0_6px_#22c55e] transition-all duration-200 group-hover:bg-green-500 group-hover:text-black active:translate-x-1 active:translate-y-1">
+            DOWNLOAD
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- BORDER BELOW NAVBAR -->
+  <img src="assets/border.png" class="w-full">
+
+  <!-- MAIN SECTION -->
+  <section id="about" class="grid grid-cols-1 md:grid-cols-2 gap-10 px-6 md:px-10 py-10 flex-1 items-stretch">
+
+    <!-- LEFT PANEL -->
+    <div class="border custom-border p-6 md:p-8 flex flex-col justify-between panel-bg">
+      <div class="text-center mb-6">
+        <img src="assets/bughunt.png" alt="BUG HUNT" class="mx-auto w-3/4 md:w-1/2" />
+        <p class="italic mb-8 text-xl md:text-2xl debug-text">Debug or Die Trying</p>
+      </div>
+      <p class="text-base md:text-lg leading-relaxed">
+        A Unity-based puzzle-survival game where players explore a digital world to find and fix buggy codes in terminals.
+        While debugging, a virus hunts them, growing faster the longer they take. Players must debug under pressure to 
+        complete the level—failure results in the virus catching them.
+      </p>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="flex flex-col justify-between gap-10">
+      <div>
+        <h2 class="text-3xl md:text-5xl mb-2 drop-shadow-[0_0_6px_#22c55e] header-text">PLAY THE GAME</h2>
+        <p class="mb-6 text-base md:text-lg leading-relaxed">
+          Test your programming language with our game. Win a certification or play with other players for fun. Enjoy learning while playing!
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 text-base md:text-lg mb-6">
+          <p class="text-s uppercase tracking-[0.35em] desc-text">Free Tier</p>
+          <p class="text-s uppercase tracking-[0.35em] desc-text">Premium Tier</p>
+          <p class="text-s uppercase tracking-[0.35em] desc-text">Release Date</p>
+        </div>
+
+        <div class="grid grid-cols-3 md:grid-cols-3 gap-4 text-base md:text-lg mb-6">
+          <div><span class="star-text">★</span> <span class="desc-text">Python </span></div>
+          <div><span class="star-text">★</span> <span class="desc-text">Java </span></div>
+          <div><span class="star-text">★</span> <span class="desc-text">April 2026</span></div>
+          <div><span class="star-text">★</span> <span class="desc-text">Javascript</span></div>
+          <div><span class="star-text">★</span> <span class="desc-text">C++ Language</span></div>
+          <div></div>
+          <div><span class="star-text">★</span> <span class="desc-text">C# Language</span></div>
+        </div>
+
+        <!-- DOWNLOAD BUTTON -->
+        <div class="grid grid-cols-2 gap-4 text-base md:text-lg mb-6">
+          <div class="flex flex-col">
+            <p class="text-s uppercase tracking-[0.35em] desc-text">Available On</p>
+            <div class="flex items-center gap-2">
+              <img src="assets/itch.png" alt="itch" class="h-4 w-4 inline align-middle" />
+              <span class="desc-text">Itch.io</span>
+            </div>
+          </div>
+
+          <div class="flex mr-[30px]">
+            <div class="relative inline-block group mb-6">
+              <div class="absolute inset-0 translate-x-3 translate-y-3 bg-green-500 border-2 border-green-500 transition-all duration-200 group-hover:bg-black"></div>
+              <button class="relative px-10 py-4 text-xl md:text-2xl font-bold border-2 border-green-500 bg-black text-green-400 drop-shadow-[0_0_10px_#22c55e] transition-all duration-200 group-hover:bg-green-500 group-hover:text-black active:translate-x-1 active:translate-y-1 flex items-center gap-7">
+                DOWNLOAD NOW
+                <span class="text-5xl">↓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div>
+          <h3 class="text-2xl md:text-4xl mb-4 drop-shadow-[0_0_6px_#22c55e] header-text">GALLERY</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="border custom-border h-40 md:h-52 bg-cover bg-center" style="background-image: url('assets/main.png');"></div>
+            <div class="border custom-border h-40 md:h-52 bg-cover bg-center" style="background-image: url('assets/fourth.png');"></div>
+            <div class="border custom-border h-40 md:h-52 bg-cover bg-center" style="background-image: url('assets/second.png');"></div>
+            <div class="border custom-border h-40 md:h-52 bg-cover bg-center" style="background-image: url('assets/third.png');"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BORDER IMAGE BELOW MAIN -->
+  <img src="assets/border.png" alt="border" class="w-full my-2">
+
+    <section id="features" class="grid grid-cols-2 md:grid-cols-2 gap-10 px-6 md:px-10 py-10 flex-1 items-stretch">
+      <div class="flex flex-col">
+
+        <h2 class="text-3xl md:text-5xl mb-2 drop-shadow-[0_0_6px_#22c55e] header-text "> FEATURES</h2>
+
+      <div class="relative w-full max-w-[800px] h-[500px] mx-auto flex items-center justify-center mt-20 md:mt-20">
+
+        <img src="assets/image.png" 
+        class="absolute top-8 left-8
+             w-[420px] md:w-[500px] lg:w-[550px]
+             border border-[#71BE47]
+             rounded-lg
+             z-10 scale-95
+             transition-all duration-300 ease-in-out
+             hover:z-30 hover:scale-100"/>
+
+        <img src="assets/image2.png" 
+        class="absolute bottom-8 right-8
+             w-[420px] md:w-[500px] lg:w-[550px]
+             border border-[#71BE47]
+             rounded-lg
+             z-20
+             transition-all duration-300 ease-in-out
+             hover:z-30 hover:scale-105"/>
+
+      </div>
+
+    </div>
+
+    <div class="flex flex-col justify-between gap-10">
+      <div>
+        <p class="mb-6 text-base md:text-lg leading-relaxed">
+          The game consists of two maps, following a story line in our campaign mode. Free tier is available to try and finish.
+        </p>
+      </div>
+
+      <h2 class="text-3xl md:text-5xl mb-2 drop-shadow-[0_0_6px_#22c55e] header-text">CAMPAIGN MODE</h2>
+      <div class="grid grid-cols-2 gap-4 text-base md:text-lg mb-6 items-center">
+        <div class="border custom-border h-40 md:h-52 bg-cover bg-center"></div>
+
+        <ul class="list-none space-y-4">
+          <li class="flex items-center gap-4 leading-relaxed">
+            <img src="assets/Monitor.png" alt="check" class="w-5 h-5" />
+            <span>Five random terminals to answer</span>
+          </li>
+          <li class="flex items-center gap-4 leading-relaxed">
+            <img src="assets/Virus.png" alt="check" class="w-5 h-5" />
+            <span>Defeat the virus by debugging these terminals</span>
+          </li>
+          <li class="flex items-center gap-4 leading-relaxed">
+            <img src="assets/Clock.png" alt="check" class="w-5 h-5" />
+            <span>Time-based pressure and difficulty</span>
+          </li>
+          <li class="flex items-center gap-4 leading-relaxed">
+            <img src="assets/stars_filled.png" alt="check" class="w-5 h-5" />
+            <span>Certifications as a reward</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-base md:text-lg mb-6 items-center">
+        <div></div>
+        <h2 class="text-3xl md:text-5xl mb-2 drop-shadow-[0_0_6px_#22c55e] header-text">ARCADE MODE</h2>
+        <ul class="list-none space-y-6">
+          <li class="flex items-center gap-4"><img src="assets/Users.png" class="w-5 h-5" /> <span>Players can join a lobby to code terminals together</span></li>
+          <li class="flex items-center gap-4"><img src="assets/Target.png" class="w-5 h-5" /> <span>Scores are based on accuracy and answer speed</span></li>
+          <li class="flex items-center gap-4"><img src="assets/Monitor.png" class="w-5 h-5" /> <span>Ten random terminals to answer</span></li>
+        </ul>
+
+        <div class="border custom-border h-40 md:h-52 bg-cover bg-center"></div>
+      </div>
+    </div>
+  </section>
+
+
+<img src="assets/border.png" class="w-full my-2">
+
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="px-6 md:px-10 py-12">
+
+  <!-- TITLE -->
+  <h2 class="text-3xl md:text-5xl mb-6 drop-shadow-[0_0_6px_#22c55e] header-text">
+    LEADERBOARD
+  </h2>
+
+  <!-- CONTROLS -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+
+    <!-- SEARCH WITH ICON -->
+    <div class="relative w-full md:w-[300px]">
+      <input 
+        type="text" 
+        placeholder="Search player..."
+        class="w-full pl-10 pr-4 py-2 bg-[#172D10] border border-[#71BE47] text-green-300 placeholder-green-500 focus:outline-none focus:ring-1 focus:ring-[#71BE47]"
+      />
+      <!-- Search Icon -->
+      <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-green-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- LANGUAGE TOGGLES -->
+    <div class="flex flex-wrap gap-2">
+      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">Python</button>
+      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">Java</button>
+      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">JavaScript</button>
+      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">C++</button>
+      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">C#</button>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="border border-[#71BE47] overflow-hidden">
+
+    <!-- HEADER -->
+    <div class="grid grid-cols-3 px-4 py-2 border-b border-[#71BE47] text-sm uppercase tracking-wider">
+      <span>Player</span>
+      <span class="text-center">Language</span>
+      <span class="text-right">Score</span>
+    </div>
+
+    <!-- ROWS -->
+    <div class="divide-y divide-[#71BE47]">
+
+       <!--palitan na lang to ng db-->
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>JannaEun</span>
+        <span class="text-center">Python</span>
+        <span class="text-right">9800</span>
+      </div>
+
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>CodeHunter</span>
+        <span class="text-center">Java</span>
+        <span class="text-right">8700</span>
+      </div>
+
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>BugSlayer</span>
+        <span class="text-center">C++</span>
+        <span class="text-right">8200</span>
+      </div>
+
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>DebugMaster</span>
+        <span class="text-center">JavaScript</span>
+        <span class="text-right">7900</span>
+      </div>
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>CodeWizard</span>
+        <span class="text-center">Python</span>
+        <span class="text-right">7700</span>
+      </div>
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>StackNinja</span>
+        <span class="text-center">C#</span>
+        <span class="text-right">7500</span>
+      </div>
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>AlgoAce</span>
+        <span class="text-center">Java</span>
+        <span class="text-right">7300</span>
+      </div>
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>ByteMaster</span>
+        <span class="text-center">JavaScript</span>
+        <span class="text-right">7100</span>
+      </div>
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>CodeSlinger</span>
+        <span class="text-center">C++</span>
+        <span class="text-right">6900</span>
+      </div>
+      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
+        <span>DebugGuru</span>
+        <span class="text-center">Python</span>
+        <span class="text-right">6700</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="flex justify-center mt-6 gap-3">
+    <!-- Previous Button -->
+    <button class="px-3 py-1 border border-[#71BE47] text-green-300 hover:bg-[#71BE47] hover:text-black transition rounded">
+      &lt;&lt;
+    </button>
+
+  <!-- Current Page -->
+  <button class="px-3 py-1 border border-[#71BE47] bg-[#71BE47] text-black rounded">
+    1
+  </button>
+
+  <!-- Next Button -->
+    <button class="px-3 py-1 border border-[#71BE47] text-green-300 hover:bg-[#71BE47] hover:text-black transition rounded">
+      &gt;&gt;
+    </button>
+  </div>
+
+  </section>
+
+  <img src="assets/border.png" class="w-full my-2">
+
+  <section id="contact" class="grid grid-cols-1 md:grid-cols-2 gap-10 px-6 md:px-10 py-16">
+
+  <!-- LEFT: OUR TEAM -->
+  <div>
+    <h2 class="text-3xl md:text-5xl mb-8 header-text drop-shadow-[0_0_6px_#22c55e]">
+      OUR TEAM
+    </h2>
+
+    <!-- TEAM LIST -->
+    <div class="space-y-6 flex flex-col items-center">
+
+      <!-- MEMBER -->
+    <div class="flex items-center border border-[#71BE47] p-4 gap-20 w-[600px]">
+      <div class="w-16 h-16 bg-gray-300"></div>
+      <div class="leading-tight">
+        <p class="text-lg">CJ VILLARBA</p>
+        <p class="text-sm text-green-400">Project Manager</p>
+      </div>
+    </div>
+    
+      <div class="flex items-center border border-[#71BE47] p-4 gap-20 w-[600px]">
+      <div class="w-16 h-16 bg-gray-300"></div>
+      <div class="leading-tight">
+        <p class="text-lg">ARLAN CALAGOS</p>
+        <p class="text-sm text-green-400">Lead Game Developer</p>
+      </div>
+    </div>
+
+    <div class="flex items-center border border-[#71BE47] p-4 gap-20 w-[600px]">
+      <div class="w-16 h-16 bg-gray-300"></div>
+      <div class="leading-tight">
+        <p class="text-lg">GABRIEL ANGELO AGUILLON</p>
+        <p class="text-sm text-green-400">Frontend Lead & 3D Modeler</p>
+      </div>
+    </div>
+
+    <div class="flex items-center border border-[#71BE47] p-4 gap-20 w-[600px]">
+      <div class="w-16 h-16 bg-gray-300"></div>
+      <div class="leading-tight">
+        <p class="text-lg">AARON AUSTIN AMARO </p>
+        <p class="text-sm text-green-400">Full Stack Developer & Documentation Specialist</p>
+      </div>
+    </div>
+
+    <div class="flex items-center border border-[#71BE47] p-4 gap-20 w-[600px]">
+      <div class="w-16 h-16 bg-gray-300"></div>
+      <div class="leading-tight">
+        <p class="text-lg">JAN EUNICE MITRA</p>
+        <p class="text-sm text-green-400">Front End Specialist &Quality Assurance</p>
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: CONTACT FORM -->
+  <div>
+    <h2 class="text-3xl md:text-5xl mb-2 header-text drop-shadow-[0_0_6px_#22c55e]">
+      CONTACT US
+    </h2>
+
+    <p class="mb-6 text-green-400">You can send us a message here.</p>
+
+    <form class="space-y-6">
+
+      <!-- EMAIL -->
+      <div>
+        <label class="block mb-2">Email</label>
+        <input 
+          type="email" 
+          class="w-full p-3 bg-[#172D10] border border-[#71BE47] text-green-300 focus:outline-none focus:ring-1 focus:ring-[#71BE47]"
+        >
+      </div>
+
+      <!-- MESSAGE -->
+      <div>
+        <label class="block mb-2">Message</label>
+        <textarea 
+          rows="15"
+          class="w-full p-3 bg-[#172D10] border border-[#71BE47] text-green-300 focus:outline-none focus:ring-1 focus:ring-[#71BE47]"
+        ></textarea>
+      </div>
+
+<!-- BUTTON -->
+  <div class="flex justify-center">
+    <button 
+      type="submit"
+      class="px-8 py-3 border bg-[#56A54E] border-[#71BE47] text-white hover:bg-[#71BE47] hover:text-black transition flex items-center gap-2">SUBMIT
+    </button>
+  </div>
+
+    </form>
+  </div>
+
+  </section>
+
+<img src="assets/border.png" class="w-full mt-4">
+
+<script src="assets/script.js"></script>
+</body>
+</html>
