@@ -243,6 +243,7 @@
     <!-- SEARCH WITH ICON -->
     <div class="relative w-full md:w-[300px]">
       <input 
+        id="leaderboard-search"
         type="text" 
         placeholder="Search player..."
         class="w-full pl-10 pr-4 py-2 bg-[#172D10] border border-[#71BE47] text-green-300 placeholder-green-500 focus:outline-none focus:ring-1 focus:ring-[#71BE47]"
@@ -257,11 +258,7 @@
 
     <!-- LANGUAGE TOGGLES -->
     <div class="flex flex-wrap gap-2">
-      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">Python</button>
-      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">Java</button>
-      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">JavaScript</button>
-      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">C++</button>
-      <button class="px-4 py-1 border border-[#71BE47] hover:bg-[#71BE47] hover:text-black transition">C#</button>
+      <button class="px-4 py-1 border border-[#71BE47] bg-[#71BE47] text-black cursor-default">Python Level 1</button>
     </div>
 
   </div>
@@ -273,70 +270,15 @@
     <div class="grid grid-cols-3 px-4 py-2 border-b border-[#71BE47] text-sm uppercase tracking-wider">
       <span>Player</span>
       <span class="text-center">Language</span>
-      <span class="text-right">Score</span>
+      <span class="text-right">Best Time (s)</span>
     </div>
 
     <!-- ROWS -->
-    <div class="divide-y divide-[#71BE47]">
-
-       <!--palitan na lang to ng db-->
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>JannaEun</span>
-        <span class="text-center">Python</span>
-        <span class="text-right">9800</span>
-      </div>
-
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>CodeHunter</span>
-        <span class="text-center">Java</span>
-        <span class="text-right">8700</span>
-      </div>
-
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>BugSlayer</span>
-        <span class="text-center">C++</span>
-        <span class="text-right">8200</span>
-      </div>
-
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>DebugMaster</span>
-        <span class="text-center">JavaScript</span>
-        <span class="text-right">7900</span>
-      </div>
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>CodeWizard</span>
-        <span class="text-center">Python</span>
-        <span class="text-right">7700</span>
-      </div>
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>StackNinja</span>
-        <span class="text-center">C#</span>
-        <span class="text-right">7500</span>
-      </div>
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>AlgoAce</span>
-        <span class="text-center">Java</span>
-        <span class="text-right">7300</span>
-      </div>
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>ByteMaster</span>
-        <span class="text-center">JavaScript</span>
-        <span class="text-right">7100</span>
-      </div>
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>CodeSlinger</span>
-        <span class="text-center">C++</span>
-        <span class="text-right">6900</span>
-      </div>
-      <div class="grid grid-cols-3 px-4 py-3 hover:bg-[#1a2e10] transition">
-        <span>DebugGuru</span>
-        <span class="text-center">Python</span>
-        <span class="text-right">6700</span>
-      </div>
-
-    </div>
+    <div id="leaderboard-rows" class="divide-y divide-[#71BE47]"></div>
 
   </div>
+
+  <p id="leaderboard-status" class="mt-3 text-sm text-green-400"></p>
 
   <!-- PAGINATION -->
   <div class="flex justify-center mt-6 gap-3">
@@ -458,6 +400,12 @@
 
 <img src="assets/border.png" class="w-full mt-4">
 
+<script>
+  // Used to request an auth token for protected Realtime Database reads.
+  window.FIREBASE_WEB_API_KEY = 'AIzaSyCxK3y-41dlfmpifR69-UAuASnFGgoQ_v8';
+  // Optional: set a Firebase ID token here if Realtime Database rules require auth.
+  window.FIREBASE_ID_TOKEN = '';
+</script>
 <script src="assets/script.js"></script>
 </body>
 </html>
